@@ -1,3 +1,5 @@
+export type BookStatus = "reading" | "toRead" | "finished";
+
 export type Book = {
   id: string;
   title: string;
@@ -5,7 +7,8 @@ export type Book = {
   author: string;
   isbn: string;
   numberOfPages: number;
-  rating: 1 | 2 | 3 | 4 | 5;
+  rating: 1 | 2 | 3 | 4 | 5 | undefined;
+  status: BookStatus;
 };
 
 const books: Book[] = [
@@ -16,7 +19,8 @@ const books: Book[] = [
       author: "J.K. Rowling",
       isbn: "9780747546245",
       numberOfPages: 636,
-      rating: 5,
+      rating: undefined,
+      status: "reading",
     },
     {
       id: "2",
@@ -26,7 +30,8 @@ const books: Book[] = [
       author: "J.K. Rowling",
       isbn: "9780747532699",
       numberOfPages: 223,
-      rating: 5,
+      rating: undefined,
+      status: "reading",
     },
     {
       id: "3",
@@ -35,7 +40,8 @@ const books: Book[] = [
       author: "J.R.R. Tolkien",
       isbn: "9780547928227",
       numberOfPages: 300,
-      rating: 4,
+      rating: undefined,
+      status: "reading",
     },
     {
       id: "4",
@@ -44,7 +50,8 @@ const books: Book[] = [
       author: "George Orwell",
       isbn: "9780451524935",
       numberOfPages: 328,
-      rating: 4,
+      rating: undefined,
+      status: "reading",
     },
     {
       id: "5",
@@ -53,7 +60,8 @@ const books: Book[] = [
       author: "Harper Lee",
       isbn: "9780060935467",
       numberOfPages: 336,
-      rating: 4,
+      rating: undefined,
+      status: "reading",
     },
     {
       id: "6",
@@ -62,7 +70,8 @@ const books: Book[] = [
       author: "F. Scott Fitzgerald",
       isbn: "9780743273565",
       numberOfPages: 180,
-      rating: 4,
+      rating: undefined,
+      status: "reading",
     },
     {
       id: "7",
@@ -71,7 +80,8 @@ const books: Book[] = [
       author: "Jane Austen",
       isbn: "9780141439518",
       numberOfPages: 480,
-      rating: 4,
+      rating: undefined,
+      status: "toRead",
     },
     {
       id: "8",
@@ -80,7 +90,8 @@ const books: Book[] = [
       author: "J.R.R. Tolkien",
       isbn: "9780547928210",
       numberOfPages: 398,
-      rating: 5,
+      rating: undefined,
+      status: "toRead",
     },
     {
       id: "9",
@@ -89,7 +100,8 @@ const books: Book[] = [
       author: "Aldous Huxley",
       isbn: "9780060850524",
       numberOfPages: 288,
-      rating: 4,
+      rating: undefined,
+      status: "toRead",
     },
     {
       id: "10",
@@ -98,7 +110,8 @@ const books: Book[] = [
       author: "J.D. Salinger",
       isbn: "9780316769488",
       numberOfPages: 277,
-      rating: 4,
+      rating: undefined,
+      status: "toRead",
     },
     {
       id: "11",
@@ -107,7 +120,8 @@ const books: Book[] = [
       author: "Frank Herbert",
       isbn: "9780441013593",
       numberOfPages: 544,
-      rating: 4,
+      rating: undefined,
+      status: "toRead",
     },
     {
       id: "12",
@@ -116,7 +130,8 @@ const books: Book[] = [
       author: "Paulo Coelho",
       isbn: "9780062315007",
       numberOfPages: 208,
-      rating: 4,
+      rating: undefined,
+      status: "toRead",
     },
     {
       id: "13",
@@ -126,6 +141,7 @@ const books: Book[] = [
       isbn: "9780451526342",
       numberOfPages: 140,
       rating: 4,
+      status: "finished",
     },
     {
       id: "14",
@@ -135,6 +151,7 @@ const books: Book[] = [
       isbn: "9781451673319",
       numberOfPages: 256,
       rating: 4,
+      status: "finished",
     },
     {
       id: "15",
@@ -144,6 +161,7 @@ const books: Book[] = [
       isbn: "9780156012195",
       numberOfPages: 96,
       rating: 4,
+      status: "finished",
     },
     {
       id: "16",
@@ -153,6 +171,7 @@ const books: Book[] = [
       isbn: "9781400031702",
       numberOfPages: 559,
       rating: 4,
+      status: "finished",
     },
     {
       id: "17",
@@ -162,7 +181,42 @@ const books: Book[] = [
       isbn: "9780140390698",
       numberOfPages: 449,
       rating: 4,
+      status: "finished",
+    },
+    {
+      id: "18",
+      title: "The Name of the Wind",
+      imageUrl: "https://covers.openlibrary.org/b/isbn/9780756404741-L.jpg",
+      author: "Patrick Rothfuss",
+      isbn: "9780756404741",
+      numberOfPages: 722,
+      rating: undefined,
+      status: "reading",
+    },
+    {
+      id: "19",
+      title: "The Road",
+      imageUrl: "https://covers.openlibrary.org/b/isbn/9780307387899-L.jpg",
+      author: "Cormac McCarthy",
+      isbn: "9780307387899",
+      numberOfPages: 287,
+      rating: undefined,
+      status: "reading",
+    },
+    {
+      id: "20",
+      title: "Neuromancer",
+      imageUrl: "https://covers.openlibrary.org/b/isbn/9780441569595-L.jpg",
+      author: "William Gibson",
+      isbn: "9780441569595",
+      numberOfPages: 271,
+      rating: undefined,
+      status: "reading",
     },
 ];
 
-export default books;
+export const booksReading = books.filter((book) => book.status === "reading");
+export const booksToRead = books.filter((book) => book.status === "toRead");
+export const booksFinished = books.filter((book) => book.status === "finished");
+
+export  default books;

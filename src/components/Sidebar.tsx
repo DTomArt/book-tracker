@@ -3,7 +3,7 @@ import "./Sidebar.css";
 function Sidebar() {
   return (
     <aside className="sidebar">
-      <h2 className="sidebar-logo">Book Tracker</h2>
+      <h1 className="sidebar-logo">Book Tracker</h1>
 
       <nav className="sidebar-nav">
         <a href="#">Goals</a>
