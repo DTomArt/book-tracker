@@ -1,12 +1,22 @@
 import BookCard from "./BookCard";
-import { type Book } from "./books";
+import { type Book, type BookStatus } from "./initialBooks";
 import "./BookList.css";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
-function BookList({ label, books }: { label: string; books: Book[] }) {
+function BookList({
+  label,
+  status,
+  books,
+  onStatusChange,
+}: {
+  label: string;
+  status: BookStatus;
+  books: Book[];
+  onStatusChange: (bookId: string, newStatus: BookStatus) => void;
+}) {
   const list = books.map((book) => {
     return (
-      <BookCard key={book.id} title={book.title} imageUrl={book.imageUrl} />
+      <BookCard key={book.id} book={book} />
     );
   });
   const rowRef = useRef<HTMLUListElement>(null);
@@ -42,11 +52,21 @@ function BookList({ label, books }: { label: string; books: Book[] }) {
     return () => {
       resizeObserver.disconnect();
     };
-  }, []);
+  }, [books]);
+
+  const headingId = useId();
 
   return (
-    <div className="book-list">
-      <h2 className="book-list-header">{label}</h2>
+    <div className="book-list"
+        onDragOver={(event) => event.preventDefault()}
+        onDrop={(event) => {
+            const bookId = event.dataTransfer.getData("text/plain");
+            onStatusChange(bookId, status);
+        }}
+    >
+      <h2 id={headingId} className="book-list-header">
+        {label}
+      </h2>
       {canScrollLeft && (
         <button
           className="book-list-button book-list-button-left"
@@ -57,7 +77,13 @@ function BookList({ label, books }: { label: string; books: Book[] }) {
           ←
         </button>
       )}
-      <ul className="book-list-row" ref={rowRef} onScroll={updateScrollButtons} tabIndex={0} aria-label={label}>
+      <ul
+        className="book-list-row"
+        ref={rowRef}
+        onScroll={updateScrollButtons}
+        tabIndex={0}
+        aria-labelledby={headingId}
+      >
         {list}
       </ul>
       {canScrollRight && (

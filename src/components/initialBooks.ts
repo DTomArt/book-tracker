@@ -11,7 +11,7 @@ export type Book = {
   status: BookStatus;
 };
 
-const books: Book[] = [
+const initialBooks: Book[] = [
     {
       id: "1",
       title: "Harry Potter and the goblet of fire",
@@ -215,8 +215,4 @@ const books: Book[] = [
     },
 ];
 
-export const booksReading = books.filter((book) => book.status === "reading");
-export const booksToRead = books.filter((book) => book.status === "toRead");
-export const booksFinished = books.filter((book) => book.status === "finished");
-
-export  default books;
+export  default initialBooks;
