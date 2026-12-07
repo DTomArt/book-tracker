@@ -3,8 +3,9 @@
   height: 220px;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 14px 20px rgba(0, 0, 0, 0.60);
+  box-shadow: 0 14px 20px rgba(0, 0, 0, 0.6);
   flex-shrink: 0;
+  position: relative;
 }
 
 .book-card-cover {
@@ -15,6 +16,23 @@
   transition: transform 0.2s ease;
 }
 
+.book-card-rating-overlay {
+  position: absolute;
+  inset: 0;
+  padding-bottom: 5px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.book-card-rating-badge {
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #facc15;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 9999px;
+}
+
 .book-card:hover .book-card-cover {
-    transform: scale(1.08);
+  transform: scale(1.08);
 }

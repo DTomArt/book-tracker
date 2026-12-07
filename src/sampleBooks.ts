@@ -133,7 +133,7 @@ const sampleBooks: Book[] = [
     author: "George Orwell",
     isbn: "9780451526342",
     numberOfPages: 140,
-    rating: 4,
+    rating: 5,
     status: "finished",
   },
   {
@@ -143,7 +143,7 @@ const sampleBooks: Book[] = [
     author: "Ray Bradbury",
     isbn: "9781451673319",
     numberOfPages: 256,
-    rating: 4,
+    rating: 3,
     status: "finished",
   },
   {
@@ -153,7 +153,7 @@ const sampleBooks: Book[] = [
     author: "Antoine de Saint-Exupéry",
     isbn: "9780156012195",
     numberOfPages: 96,
-    rating: 4,
+    rating: 5,
     status: "finished",
   },
   {
@@ -163,7 +163,7 @@ const sampleBooks: Book[] = [
     author: "Donna Tartt",
     isbn: "9781400031702",
     numberOfPages: 559,
-    rating: 4,
+    rating: 2,
     status: "finished",
   },
   {
