@@ -12,11 +12,11 @@ export type Book = {
   author: string;
   isbn: string;
   numberOfPages: number;
-  rating: 1 | 2 | 3 | 4 | 5 | undefined;
+  rating?: 1 | 2 | 3 | 4 | 5;
   status: BookStatus;
 };
 
-const initialBooks: Book[] = [
+const sampleBooks: Book[] = [
   {
     id: "1",
     title: "Harry Potter and the goblet of fire",
@@ -24,7 +24,6 @@ const initialBooks: Book[] = [
     author: "J.K. Rowling",
     isbn: "9780747546245",
     numberOfPages: 636,
-    rating: undefined,
     status: "reading",
   },
   {
@@ -35,7 +34,6 @@ const initialBooks: Book[] = [
     author: "J.K. Rowling",
     isbn: "9780747532699",
     numberOfPages: 223,
-    rating: undefined,
     status: "reading",
   },
   {
@@ -45,7 +43,6 @@ const initialBooks: Book[] = [
     author: "J.R.R. Tolkien",
     isbn: "9780547928227",
     numberOfPages: 300,
-    rating: undefined,
     status: "reading",
   },
   {
@@ -55,7 +52,6 @@ const initialBooks: Book[] = [
     author: "George Orwell",
     isbn: "9780451524935",
     numberOfPages: 328,
-    rating: undefined,
     status: "reading",
   },
   {
@@ -65,7 +61,6 @@ const initialBooks: Book[] = [
     author: "Harper Lee",
     isbn: "9780060935467",
     numberOfPages: 336,
-    rating: undefined,
     status: "reading",
   },
   {
@@ -75,7 +70,6 @@ const initialBooks: Book[] = [
     author: "F. Scott Fitzgerald",
     isbn: "9780743273565",
     numberOfPages: 180,
-    rating: undefined,
     status: "reading",
   },
   {
@@ -85,7 +79,6 @@ const initialBooks: Book[] = [
     author: "Jane Austen",
     isbn: "9780141439518",
     numberOfPages: 480,
-    rating: undefined,
     status: "toRead",
   },
   {
@@ -95,7 +88,6 @@ const initialBooks: Book[] = [
     author: "J.R.R. Tolkien",
     isbn: "9780547928210",
     numberOfPages: 398,
-    rating: undefined,
     status: "toRead",
   },
   {
@@ -105,7 +97,6 @@ const initialBooks: Book[] = [
     author: "Aldous Huxley",
     isbn: "9780060850524",
     numberOfPages: 288,
-    rating: undefined,
     status: "toRead",
   },
   {
@@ -115,7 +106,6 @@ const initialBooks: Book[] = [
     author: "J.D. Salinger",
     isbn: "9780316769488",
     numberOfPages: 277,
-    rating: undefined,
     status: "toRead",
   },
   {
@@ -125,7 +115,6 @@ const initialBooks: Book[] = [
     author: "Frank Herbert",
     isbn: "9780441013593",
     numberOfPages: 544,
-    rating: undefined,
     status: "toRead",
   },
   {
@@ -135,7 +124,6 @@ const initialBooks: Book[] = [
     author: "Paulo Coelho",
     isbn: "9780062315007",
     numberOfPages: 208,
-    rating: undefined,
     status: "toRead",
   },
   {
@@ -195,7 +183,6 @@ const initialBooks: Book[] = [
     author: "Patrick Rothfuss",
     isbn: "9780756404741",
     numberOfPages: 722,
-    rating: undefined,
     status: "reading",
   },
   {
@@ -205,7 +192,6 @@ const initialBooks: Book[] = [
     author: "Cormac McCarthy",
     isbn: "9780307387899",
     numberOfPages: 287,
-    rating: undefined,
     status: "reading",
   },
   {
@@ -215,9 +201,8 @@ const initialBooks: Book[] = [
     author: "William Gibson",
     isbn: "9780441569595",
     numberOfPages: 271,
-    rating: undefined,
     status: "reading",
   },
 ];
 
-export default initialBooks;
+export default sampleBooks;

@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import BookList from "./components/BookList";
 import Sidebar from "./components/Sidebar";
-import defaultBooks, {
+import sampleBooks, {
   isBookStatus,
   type Book,
   type BookStatus,
-} from "./components/initialBooks";
+} from "./sampleBooks";
 
 const STORAGE_KEY = "books";
+const getTitleSortKey = (title: string) => title.replace(/^(the|a|an)\s+/i, "");
 
 function App() {
   const [books, setBooks] = useState(() => {
@@ -28,11 +29,8 @@ function App() {
     } catch {
       console.warn("LocalStorage: could not read saved books");
     }
-    return defaultBooks;
+    return sampleBooks;
   });
-  const booksReading = books.filter((book) => book.status === "reading");
-  const booksToRead = books.filter((book) => book.status === "toRead");
-  const booksFinished = books.filter((book) => book.status === "finished");
 
   useEffect(() => {
     try {
@@ -41,6 +39,17 @@ function App() {
       console.warn("LocalStorage: Could not save data");
     }
   }, [books]);
+
+  const sortedBooks = books.toSorted((firstBook, secondBook) =>
+    getTitleSortKey(firstBook.title).localeCompare(
+      getTitleSortKey(secondBook.title),
+    ),
+  );
+  const booksReading = sortedBooks.filter((book) => book.status === "reading");
+  const booksToRead = sortedBooks.filter((book) => book.status === "toRead");
+  const booksFinished = sortedBooks.filter(
+    (book) => book.status === "finished",
+  );
 
   const changeStatus = (bookId: string, newStatus: BookStatus) =>
     setBooks((previousBooks) =>

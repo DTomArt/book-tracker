@@ -1,5 +1,5 @@
 import BookCard from "./BookCard";
-import { type Book, type BookStatus } from "./initialBooks";
+import { type Book, type BookStatus } from "../sampleBooks";
 import "./BookList.css";
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -15,9 +15,7 @@ function BookList({
   onStatusChange: (bookId: string, newStatus: BookStatus) => void;
 }) {
   const list = books.map((book) => {
-    return (
-      <BookCard key={book.id} book={book} />
-    );
+    return <BookCard key={book.id} book={book} />;
   });
   const rowRef = useRef<HTMLUListElement>(null);
 
@@ -57,12 +55,14 @@ function BookList({
   const headingId = useId();
 
   return (
-    <div className="book-list"
-        onDragOver={(event) => event.preventDefault()}
-        onDrop={(event) => {
-            const bookId = event.dataTransfer.getData("text/plain");
-            onStatusChange(bookId, status);
-        }}
+    <div
+      className="book-list"
+      onDragOver={(event) => event.preventDefault()}
+      onDrop={(event) => {
+        const bookId = event.dataTransfer.getData("text/plain");
+        onStatusChange(bookId, status);
+        event.preventDefault();
+      }}
     >
       <h2 id={headingId} className="book-list-header">
         {label}
