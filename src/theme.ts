@@ -5,6 +5,7 @@ export const theme = {
     sidebarBackground: "#1e293b",
     sidebarHover: "#334155",
     sidebarText: "#cbd5e1",
+    sidebarTextActive: "white",
     rating: "#facc15",
     overlay: "rgba(0, 0, 0, 0.75)",
   },

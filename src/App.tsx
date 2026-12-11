@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import "./App.css";
 import BookList from "./components/BookList";
 import Sidebar from "./components/Sidebar";
 import sampleBooks, {
@@ -7,9 +6,23 @@ import sampleBooks, {
   type Book,
   type BookStatus,
 } from "./sampleBooks";
+import styled from "styled-components";
 
 const STORAGE_KEY = "books";
 const getTitleSortKey = (title: string) => title.replace(/^(the|a|an)\s+/i, "");
+
+const AppLayout = styled.div`
+  display: flex;
+  min-height: 100vh;
+  background-color: ${({ theme }) => theme.colors.background};
+  font-family: ${({ theme }) => theme.fonts.body};
+`;
+
+const MainContent = styled.main`
+  padding: 40px;
+  flex: 1;
+  min-width: 0;
+`;
 
 function App() {
   const [books, setBooks] = useState(() => {
@@ -59,9 +72,9 @@ function App() {
     );
 
   return (
-    <div className="app">
+    <AppLayout>
       <Sidebar />
-      <main className="main-content">
+      <MainContent>
         <BookList
           label="Reading"
           status="reading"
@@ -80,8 +93,8 @@ function App() {
           books={booksFinished}
           onStatusChange={changeStatus}
         />
-      </main>
-    </div>
+      </MainContent>
+    </AppLayout>
   );
 }
 

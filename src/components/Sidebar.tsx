@@ -1,17 +1,50 @@
-import "./Sidebar.css";
+import styled from "styled-components";
+
+const SidebarAside = styled.aside`
+  width: 250px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background-color: ${({ theme }) => theme.colors.sidebarBackground};
+  color: ${({ theme }) => theme.colors.sidebarTextActive};
+  padding: 24px;
+  box-sizing: border-box;
+`;
+
+const SidebarLogo = styled.h1`
+  margin-bottom: 40px;
+`;
+
+const SidebarNav = styled.nav`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  a {
+    color: ${({ theme }) => theme.colors.sidebarText};
+    text-decoration: none;
+    padding: 12px;
+    border-radius: ${({ theme }) => theme.radii.medium};
+    transition: 0.2s;
+  }
+
+  a:hover {
+    background-color: ${({ theme }) => theme.colors.sidebarHover};
+    color: ${({ theme }) => theme.colors.sidebarTextActive};
+  }
+`;
 
 function Sidebar() {
   return (
-    <aside className="sidebar">
-      <h1 className="sidebar-logo">Book Tracker</h1>
+    <SidebarAside>
+      <SidebarLogo>Book Tracker</SidebarLogo>
 
-      <nav className="sidebar-nav">
+      <SidebarNav>
         <a href="#">Goals</a>
         <a href="#">Statistics</a>
         <a href="#">Search</a>
         <a href="#">Profile</a>
-      </nav>
-    </aside>
+      </SidebarNav>
+    </SidebarAside>
   );
 }
 
