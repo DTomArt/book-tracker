@@ -8,6 +8,7 @@ export const theme = {
     sidebarTextActive: "white",
     rating: "#facc15",
     overlay: "rgba(0, 0, 0, 0.75)",
+    coverPlaceholder: "#334155",
   },
   radii: {
     small: "4px",
