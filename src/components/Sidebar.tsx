@@ -31,6 +31,11 @@ const SidebarNav = styled.nav`
     background-color: ${({ theme }) => theme.colors.sidebarHover};
     color: ${({ theme }) => theme.colors.sidebarTextActive};
   }
+
+  a:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.focusOnDark};
+    outline-offset: 2px;
+  }
 `;
 
 function Sidebar() {

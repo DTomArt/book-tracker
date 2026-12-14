@@ -3,6 +3,8 @@ export const theme = {
     background: "#f1f5f9",
     surface: "white",
     sidebarBackground: "#1e293b",
+    focusOnLight: "#1e293b",
+    focusOnDark: "#f1f5f9",
     sidebarHover: "#334155",
     sidebarText: "#cbd5e1",
     sidebarTextActive: "white",

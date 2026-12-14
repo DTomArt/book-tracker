@@ -10,6 +10,20 @@ const Card = styled.li`
   box-shadow: ${({ theme }) => theme.shadows.card};
   flex-shrink: 0;
   position: relative;
+  &:has(:focus-visible) {
+    outline: 2px solid ${({ theme }) => theme.colors.focusOnLight};
+    outline-offset: 2px;
+  }
+`;
+
+const CardButton = styled.button`
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
 `;
 
 const Cover = styled.img.attrs({ draggable: false })<{ $loaded: boolean }>`
@@ -76,30 +90,35 @@ function BookCard({
       draggable
       onDragStart={(event) => event.dataTransfer.setData("text/plain", book.id)}
     >
-      <CoverPlaceholder aria-hidden={coverStatus !== "failed"}>
-        {book.title}
-      </CoverPlaceholder>
-      {coverStatus !== "failed" && (
-        <Cover
-          src={book.imageUrl}
-          alt={"Cover of " + book.title}
-          $loaded={coverStatus === "loaded"}
-          loading="lazy"
-          onLoad={(event) =>
-            setCoverStatus(
-              event.currentTarget.naturalWidth <= 1 ? "failed" : "loaded",
-            )
-          }
-          onError={() => setCoverStatus("failed")}
-        />
-      )}
-      {book.rating && (
-        <RatingOverlay>
-          <RatingBadge role="img" aria-label={`Rated ${book.rating} out of 5`}>
-            ★{book.rating}
-          </RatingBadge>
-        </RatingOverlay>
-      )}
+      <CardButton aria-haspopup="dialog">
+        <CoverPlaceholder aria-hidden={coverStatus !== "failed"}>
+          {book.title}
+        </CoverPlaceholder>
+        {coverStatus !== "failed" && (
+          <Cover
+            src={book.imageUrl}
+            alt={"Cover of " + book.title}
+            $loaded={coverStatus === "loaded"}
+            loading="lazy"
+            onLoad={(event) =>
+              setCoverStatus(
+                event.currentTarget.naturalWidth <= 1 ? "failed" : "loaded",
+              )
+            }
+            onError={() => setCoverStatus("failed")}
+          />
+        )}
+        {book.rating && (
+          <RatingOverlay>
+            <RatingBadge
+              role="img"
+              aria-label={`Rated ${book.rating} out of 5`}
+            >
+              ★{book.rating}
+            </RatingBadge>
+          </RatingOverlay>
+        )}
+      </CardButton>
     </Card>
   );
 }
