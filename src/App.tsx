@@ -9,6 +9,7 @@ import sampleBooks, {
   type BookStatus,
 } from "./sampleBooks";
 import styled from "styled-components";
+import BookDetailsDialog from "./components/BookDetailsDialog";
 
 const STORAGE_KEY = "books";
 const getTitleSortKey = (title: string) => title.replace(/^(the|a|an)\s+/i, "");
@@ -47,6 +48,8 @@ function App() {
     return sampleBooks;
   });
 
+  const [selectedBookId, setSelectedBookId] = useState<string | null>(null);
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
@@ -61,6 +64,8 @@ function App() {
     ),
   );
 
+  const selectedBook = sortedBooks.find((book) => book.id === selectedBookId);
+
   const changeStatus = (bookId: string, newStatus: BookStatus) =>
     setBooks((previousBooks) =>
       previousBooks.map((book) =>
@@ -72,6 +77,20 @@ function App() {
     <AppLayout>
       <Sidebar />
       <MainContent>
+        {selectedBook && (
+          <BookDetailsDialog
+            book={selectedBook}
+            onClose={() => {
+              document
+                .querySelector<HTMLButtonElement>(
+                  `[data-book-id="${selectedBookId}"]`,
+                )
+                ?.focus();
+              setSelectedBookId(null);
+            }}
+            onStatusChange={changeStatus}
+          />
+        )}
         {BOOK_STATUSES.map((status) => (
           <BookList
             key={status}
@@ -79,6 +98,7 @@ function App() {
             status={status}
             books={sortedBooks.filter((book) => book.status === status)}
             onStatusChange={changeStatus}
+            onSelect={setSelectedBookId}
           />
         ))}
       </MainContent>

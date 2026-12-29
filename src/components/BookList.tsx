@@ -70,14 +70,16 @@ function BookList({
   status,
   books,
   onStatusChange,
+  onSelect,
 }: {
   label: string;
   status: BookStatus;
   books: Book[];
   onStatusChange: (bookId: string, newStatus: BookStatus) => void;
+  onSelect: (bookId: string) => void;
 }) {
   const list = books.map((book) => {
-    return <BookCard key={book.id} book={book} />;
+    return <BookCard key={book.id} book={book} onSelect={onSelect} />;
   });
   const rowRef = useRef<HTMLUListElement>(null);
 

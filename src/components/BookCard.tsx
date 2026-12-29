@@ -78,8 +78,10 @@ const RatingBadge = styled.span`
 
 function BookCard({
   book,
+  onSelect,
 }: {
   book: Pick<Book, "id" | "title" | "imageUrl" | "rating">;
+  onSelect: (bookId: string) => void;
 }) {
   const [coverStatus, setCoverStatus] = useState<
     "loading" | "loaded" | "failed"
@@ -90,7 +92,7 @@ function BookCard({
       draggable
       onDragStart={(event) => event.dataTransfer.setData("text/plain", book.id)}
     >
-      <CardButton aria-haspopup="dialog">
+      <CardButton data-book-id={book.id} aria-haspopup="dialog" onClick={() => onSelect(book.id)}>
         <CoverPlaceholder aria-hidden={coverStatus !== "failed"}>
           {book.title}
         </CoverPlaceholder>
