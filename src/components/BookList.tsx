@@ -39,7 +39,8 @@ const BookListShelf = styled.div`
   position: relative;
   z-index: var(--shelf-layer);
   height: var(--shelf-height);
-  border-radius: ${({ theme }) => theme.radii.small} ${({ theme }) => theme.radii.small} 0 0;
+  border-radius: ${({ theme }) => theme.radii.small}
+    ${({ theme }) => theme.radii.small} 0 0;
   background-color: ${({ theme }) => theme.colors.surface};
 `;
 

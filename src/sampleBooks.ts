@@ -1,5 +1,10 @@
-const BOOK_STATUSES = ["reading", "toRead", "finished"] as const;
+export const BOOK_STATUSES = ["reading", "toRead", "finished"] as const;
 export type BookStatus = (typeof BOOK_STATUSES)[number];
+export const STATUS_TO_LABEL: Record<BookStatus, string> = {
+  reading: "Reading",
+  finished: "Finished",
+  toRead: "To Read",
+};
 
 export const isBookStatus = (value: string): value is BookStatus => {
   return (BOOK_STATUSES as readonly string[]).includes(value);

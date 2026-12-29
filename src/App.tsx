@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import BookList from "./components/BookList";
 import Sidebar from "./components/Sidebar";
 import sampleBooks, {
+  BOOK_STATUSES,
   isBookStatus,
+  STATUS_TO_LABEL,
   type Book,
   type BookStatus,
 } from "./sampleBooks";
@@ -58,11 +60,6 @@ function App() {
       getTitleSortKey(secondBook.title),
     ),
   );
-  const booksReading = sortedBooks.filter((book) => book.status === "reading");
-  const booksToRead = sortedBooks.filter((book) => book.status === "toRead");
-  const booksFinished = sortedBooks.filter(
-    (book) => book.status === "finished",
-  );
 
   const changeStatus = (bookId: string, newStatus: BookStatus) =>
     setBooks((previousBooks) =>
@@ -75,24 +72,15 @@ function App() {
     <AppLayout>
       <Sidebar />
       <MainContent>
-        <BookList
-          label="Reading"
-          status="reading"
-          books={booksReading}
-          onStatusChange={changeStatus}
-        />
-        <BookList
-          label="To Read"
-          status="toRead"
-          books={booksToRead}
-          onStatusChange={changeStatus}
-        />
-        <BookList
-          label="Finished"
-          status="finished"
-          books={booksFinished}
-          onStatusChange={changeStatus}
-        />
+        {BOOK_STATUSES.map((status) => (
+          <BookList
+            key={status}
+            label={STATUS_TO_LABEL[status]}
+            status={status}
+            books={sortedBooks.filter((book) => book.status === status)}
+            onStatusChange={changeStatus}
+          />
+        ))}
       </MainContent>
     </AppLayout>
   );
