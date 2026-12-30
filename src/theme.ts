@@ -11,6 +11,7 @@ export const theme = {
     rating: "#facc15",
     overlay: "rgba(0, 0, 0, 0.75)",
     backdrop: "rgba(15, 23, 42, 0.5)",
+    border: "#64748b",
     coverPlaceholder: "#334155",
     text: "#1e293b",
     textMuted: "#475569",

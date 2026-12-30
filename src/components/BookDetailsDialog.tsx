@@ -29,6 +29,29 @@ const DialogHeader = styled.div`
   gap: 1rem;
 `;
 
+const CloseButton = styled.button`
+  width: 2rem;
+  height: 2rem;
+  margin: -0.25rem -0.25rem 0 0;
+  border: none;
+  border-radius: ${({ theme }) => theme.radii.medium};
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background-color: ${({ theme }) => theme.colors.background};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.focusOnLight};
+    outline-offset: 0;
+  }
+`;
+
 const DialogTitle = styled.h2`
   overflow-wrap: anywhere;
 `;
@@ -58,6 +81,14 @@ const ShelfField = styled.div`
 
   select {
     font: inherit;
+    padding: 0.5rem;
+    border-radius: ${({ theme }) => theme.radii.medium};
+    border: 3px double ${({ theme }) => theme.colors.border};
+
+    &:focus-visible {
+      outline: 2px solid ${({ theme }) => theme.colors.focusOnLight};
+      outline-offset: 2px;
+    }
   }
 `;
 
@@ -87,7 +118,7 @@ function BookDetailsDialog({
       <DialogHeader>
         <DialogTitle id={headingId}>{book.title}</DialogTitle>
         <form method="dialog">
-          <button aria-label="Close dialog">X</button>
+          <CloseButton aria-label="Close dialog">×</CloseButton>
         </form>
       </DialogHeader>
       <DetailsList>
@@ -100,7 +131,7 @@ function BookDetailsDialog({
         {book.rating && (
           <>
             <dt>Rating:</dt>
-            <dd>{book.rating}</dd>
+            <dd>★{book.rating}</dd>
           </>
         )}
       </DetailsList>
