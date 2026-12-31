@@ -7,10 +7,11 @@ import {
   type BookStatus,
 } from "../sampleBooks";
 import styled, { css } from "styled-components";
+import BookCover from "./BookCover";
 
 const Dialog = styled.dialog`
   margin: auto;
-  width: min(480px, 100% - 2rem);
+  width: min(540px, 100% - 2rem);
   padding: 2rem;
   border-radius: ${({ theme }) => theme.radii.large};
   border: none;
@@ -20,6 +21,15 @@ const Dialog = styled.dialog`
   &::backdrop {
     background-color: ${({ theme }) => theme.colors.backdrop};
   }
+`;
+
+const BookCardFrame = styled.div`
+  width: 150px;
+  aspect-ratio: 2 / 3;
+  position: relative;
+  border-radius: ${({ theme }) => theme.radii.medium};
+  overflow: hidden;
+  flex-shrink: 0;
 `;
 
 const DialogHeader = styled.div`
@@ -56,24 +66,37 @@ const DialogTitle = styled.h2`
   overflow-wrap: anywhere;
 `;
 
+const DialogLayout = styled.div`
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+`;
+
 const detailsGrid = css`
   display: grid;
   grid-template-columns: 9rem 1fr;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem;
 `;
 
 const DetailsList = styled.dl`
   ${detailsGrid}
-  margin-block: 1.5rem;
 
   dt {
     color: ${({ theme }) => theme.colors.textMuted};
   }
 `;
 
+const AllDetailsList = styled.div`
+  flex: 1;
+`;
+
 const ShelfField = styled.div`
   ${detailsGrid}
   align-items: baseline;
+  margin-top: 2rem;
 
   label {
     color: ${({ theme }) => theme.colors.textMuted};
@@ -121,39 +144,46 @@ function BookDetailsDialog({
           <CloseButton aria-label="Close dialog">×</CloseButton>
         </form>
       </DialogHeader>
-      <DetailsList>
-        <dt>Author:</dt>
-        <dd>{book.author}</dd>
-        <dt>ISBN:</dt>
-        <dd>{book.isbn}</dd>
-        <dt>Number of pages:</dt>
-        <dd>{book.numberOfPages}</dd>
-        {book.rating && (
-          <>
-            <dt>Rating:</dt>
-            <dd>★{book.rating}</dd>
-          </>
-        )}
-      </DetailsList>
-      <ShelfField>
-        <label htmlFor={selectId}>Shelf:</label>
-        <select
-          id={selectId}
-          value={book.status}
-          onChange={(event) => {
-            const status = event.target.value;
-            if (isBookStatus(status)) {
-              onStatusChange(book.id, status);
-            }
-          }}
-        >
-          {BOOK_STATUSES.map((status) => (
-            <option key={status} value={status}>
-              {STATUS_TO_LABEL[status]}
-            </option>
-          ))}
-        </select>
-      </ShelfField>
+      <DialogLayout>
+        <AllDetailsList>
+          <DetailsList>
+            <dt>Author:</dt>
+            <dd>{book.author}</dd>
+            <dt>ISBN:</dt>
+            <dd>{book.isbn}</dd>
+            <dt>Number of pages:</dt>
+            <dd>{book.numberOfPages}</dd>
+            {book.rating && (
+              <>
+                <dt>Rating:</dt>
+                <dd>★{book.rating}</dd>
+              </>
+            )}
+          </DetailsList>
+          <ShelfField>
+            <label htmlFor={selectId}>Shelf:</label>
+            <select
+              id={selectId}
+              value={book.status}
+              onChange={(event) => {
+                const status = event.target.value;
+                if (isBookStatus(status)) {
+                  onStatusChange(book.id, status);
+                }
+              }}
+            >
+              {BOOK_STATUSES.map((status) => (
+                <option key={status} value={status}>
+                  {STATUS_TO_LABEL[status]}
+                </option>
+              ))}
+            </select>
+          </ShelfField>
+        </AllDetailsList>
+        <BookCardFrame>
+          <BookCover title={book.title} imageUrl={book.imageUrl} alt="" />
+        </BookCardFrame>
+      </DialogLayout>
     </Dialog>
   );
 }
